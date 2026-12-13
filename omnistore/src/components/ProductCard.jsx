@@ -1,4 +1,4 @@
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   const { title, price, category, image, onSale } = product;
 
   return (
@@ -10,6 +10,9 @@ function ProductCard({ product }) {
       <p className="price">
         {price.toLocaleString("en-IN", { style: "currency", currency: "INR" })}
       </p>
+      <button className="add-to-cart" onClick={() => onAddToCart(product)}>
+        Add to cart
+      </button>
     </article>
   );
 }
