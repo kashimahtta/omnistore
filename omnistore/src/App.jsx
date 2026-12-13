@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import ProductGrid from "./components/ProductGrid";
 import CartPanel from "./components/CartPanel";
 import NotFound from "./pages/NotFound";
 import ProductDetail from "./pages/ProductDetail";
+import Checkout from "./pages/Checkout";
 import "./App.css";
 
 function App() {
-  const [cart, setCart] = useState([]);
+  const location = useLocation();
   const [search, setSearch] = useState("");
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -44,46 +45,13 @@ function App() {
     return () => controller.abort();
   }, []);
 
-  const itemCount = cart.reduce((total, item) => total + item.qty, 0);
-  const cartTotal = cart.reduce((total, item) => total + item.price * item.qty, 0);
   const filteredProducts = products.filter((product) =>
     product.title.toLowerCase().includes(search.toLowerCase()),
   );
 
-  function onAddToCart(product) {
-    setCart((currentCart) => {
-      const existingItem = currentCart.find((item) => item.id === product.id);
-
-      if (existingItem) {
-        return currentCart.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
-        );
-      }
-
-      return [
-        ...currentCart,
-        { id: product.id, title: product.title, price: product.price, qty: 1 },
-      ];
-    });
-  }
-
-  function onChangeQuantity(id, change) {
-    setCart((currentCart) =>
-      currentCart
-        .map((item) =>
-          item.id === id ? { ...item, qty: item.qty + change } : item,
-        )
-        .filter((item) => item.qty > 0),
-    );
-  }
-
-  function onRemoveFromCart(id) {
-    setCart((currentCart) => currentCart.filter((item) => item.id !== id));
-  }
-
   return (
     <>
-      <Header itemCount={itemCount} />
+      <Header />
       <main>
         <Routes>
           <Route
@@ -104,7 +72,7 @@ function App() {
                 ) : error ? (
                   <p className="error-message" role="alert">{error}</p>
                 ) : filteredProducts.length > 0 ? (
-                  <ProductGrid products={filteredProducts} onAddToCart={onAddToCart} />
+                  <ProductGrid products={filteredProducts} />
                 ) : (
                   <p className="empty-message">No products found</p>
                 )}
@@ -113,16 +81,12 @@ function App() {
           />
           <Route
             path="/product/:id"
-            element={<ProductDetail onAddToCart={onAddToCart} />}
+            element={<ProductDetail />}
           />
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <CartPanel
-          cart={cart}
-          total={cartTotal}
-          onChangeQuantity={onChangeQuantity}
-          onRemove={onRemoveFromCart}
-        />
+        {location.pathname !== "/checkout" && <CartPanel />}
       </main>
     </>
   );

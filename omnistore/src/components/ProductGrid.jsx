@@ -1,13 +1,12 @@
 import ProductCard from "./ProductCard";
 
-function ProductGrid({ products, onAddToCart }) {
+function ProductGrid({ products }) {
   return (
     <section className="grid" aria-label="Products">
       {products.map((product) => (
         <ProductCard
           key={product.id}
           product={product}
-          onAddToCart={onAddToCart}
         />
       ))}
     </section>

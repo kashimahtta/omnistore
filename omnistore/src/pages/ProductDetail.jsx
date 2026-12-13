@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useCart } from "../context/useCart";
 
-function ProductDetail({ onAddToCart }) {
+function ProductDetail() {
+  const { addToCart } = useCart();
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -71,7 +73,7 @@ function ProductDetail({ onAddToCart }) {
           <button
             className="add-to-cart"
             type="button"
-            onClick={() => onAddToCart(product)}
+            onClick={() => addToCart(product)}
           >
             Add to cart
           </button>

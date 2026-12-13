@@ -1,8 +1,13 @@
+import { Link } from "react-router-dom";
+import { useCart } from "../context/useCart";
+
 function formatPrice(price) {
   return price.toLocaleString("en-IN", { style: "currency", currency: "INR" });
 }
 
-function CartPanel({ cart, total, onChangeQuantity, onRemove }) {
+function CartPanel() {
+  const { cart, cartTotal, updateQuantity, removeFromCart } = useCart();
+
   return (
     <section className="cart-panel" aria-label="Shopping cart">
       <h2>Your cart</h2>
@@ -20,7 +25,7 @@ function CartPanel({ cart, total, onChangeQuantity, onRemove }) {
                 <button
                   type="button"
                   aria-label={`Decrease ${item.title} quantity`}
-                  onClick={() => onChangeQuantity(item.id, -1)}
+                  onClick={() => updateQuantity(item.id, -1)}
                 >
                   −
                 </button>
@@ -28,14 +33,14 @@ function CartPanel({ cart, total, onChangeQuantity, onRemove }) {
                 <button
                   type="button"
                   aria-label={`Increase ${item.title} quantity`}
-                  onClick={() => onChangeQuantity(item.id, 1)}
+                  onClick={() => updateQuantity(item.id, 1)}
                 >
                   +
                 </button>
                 <button
                   className="remove-item"
                   type="button"
-                  onClick={() => onRemove(item.id)}
+                  onClick={() => removeFromCart(item.id)}
                 >
                   Remove
                 </button>
@@ -45,8 +50,13 @@ function CartPanel({ cart, total, onChangeQuantity, onRemove }) {
         </ul>
       )}
       <p className="cart-total">
-        Total: <strong>{formatPrice(total)}</strong>
+        Total: <strong>{formatPrice(cartTotal)}</strong>
       </p>
+      {cart.length > 0 && (
+        <Link className="checkout-link" to="/checkout">
+          Proceed to checkout
+        </Link>
+      )}
     </section>
   );
 }
