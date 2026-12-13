@@ -13,15 +13,38 @@ OmniStore is a small React storefront built with Vite and React Router. It loads
 
 ## Run locally
 
-Use Node.js `20.19+` or `22.12+` and npm. From the repository root, install dependencies and start the development server:
+### Prerequisites
+
+- Node.js `20.19+` or `22.12+`
+- npm (included with Node.js)
+- Internet access for product data from the DummyJSON API
+
+Verify the required tools:
+
+```sh
+node --version
+npm --version
+```
+
+### Setup and development
+
+From the repository root:
 
 ```sh
 cd omnistore
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Vite serves the app through its SPA fallback, so product detail URLs also load when opened or refreshed directly during development.
+If you already opened a terminal inside this `omnistore` directory, omit the
+`cd omnistore` step.
+
+Open the local URL printed by Vite, usually
+[http://localhost:5173](http://localhost:5173). Leave the terminal running while
+you develop. Press `Ctrl+C` to stop the server.
+
+Vite serves the app through its SPA fallback, so product detail URLs also load
+when opened or refreshed directly during development.
 
 ## Production and screenshots
 
